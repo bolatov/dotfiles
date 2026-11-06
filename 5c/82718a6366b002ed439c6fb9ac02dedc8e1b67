@@ -1,0 +1,20 @@
+.vim/README.md
+  h_36c48cfc01185f 3-10
+.vim/pack/plugins/start/nerdtree
+  h_36c48cfc01185f 1
+.vim/pack/plugins/start/vim-go
+  h_36c48cfc01185f 1
+.zsh-custom/plugins/zsh-syntax-highlighting
+  h_36c48cfc01185f 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5c82718a6366b002ed439c6fb9ac02dedc8e1b67",
+  "prompts": {},
+  "humans": {
+    "h_36c48cfc01185f": {
+      "author": "Almer Bolatov <almer.bolatov@deliveryhero.com>"
+    }
+  }
+}
