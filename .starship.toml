@@ -11,8 +11,9 @@ disabled = false
 format = '[⎈ $context]($style) '
 style = "cyan"
 
-[kubernetes.context_aliases]
-'arn:aws:eks:.*:.*:cluster/(.*)' = '$1'
+[[kubernetes.contexts]]
+context_pattern = 'arn:aws:eks:.*:.*:cluster/(?P<cluster>.*)'
+context_alias = '$cluster'
 
 [character]
 vimcmd_symbol = "[❮](green)"

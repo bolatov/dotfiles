@@ -88,3 +88,14 @@ function oam-pr() {
 function check-spelling() {
   codespell -L master --builtin clear,rare,usage,informal,names,en-GB_to_en-US .
 }
+
+# git tag and git push.
+# Useful when tagging from a feature branch.
+function gtp() {
+  if [ -z "$1" ] || [ -z "$2" ]; then
+    echo "Usage: gtp <tag-name> <message>"
+    return 1
+  fi
+  
+  git tag -a "$1" -m "$2" && git push origin "$1"
+}

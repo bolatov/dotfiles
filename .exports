@@ -10,7 +10,7 @@ export CSM_ENV=development
 
 export GOPRIVATE=github.com/deliveryhero
 
-export CLOUDSDK_PYTHON="$(brew --prefix python@3.11)/libexec/bin/python"
+#export CLOUDSDK_PYTHON="$(brew --prefix python@3.11)/libexec/bin/python"
 
 
 export PATH="$PATH :$(python3 -m site --user-base)/bin"
@@ -37,3 +37,6 @@ export DISABLE_ERROR_REPORTING="1"
 
 # Added by git-ai installer on Thu Jul  2 14:31:20 CEST 2026
 export NODE_USE_SYSTEM_CA=1\nexport PATH="/Users/a.bolatov/.git-ai/bin:$PATH"
+
+export DRONE_SERVER=https://drone-ci.deliveryhero.net
+export DRONE_TOKEN=$(find-password DRONE_TOKEN)

@@ -48,7 +48,63 @@ zle -N zle-keymap-select
 bindkey -M viins 'jk' vi-cmd-mode
 export KEYTIMEOUT=20
 
-
-
 [[ -s "/Users/a.bolatov/.gvm/scripts/gvm" ]] && source "/Users/a.bolatov/.gvm/scripts/gvm"
 
+
+# dh-secret-scanner-git-wrapper
+git() {
+    command git "$@"
+    local ret=$?
+    if [[ $ret -eq 0 && "$1" == "clone" ]]; then
+        local last_arg="${@[-1]}"
+        local target_dir=""
+        
+        if [[ -d "$last_arg/.git" ]]; then
+            target_dir="$last_arg"
+        else
+            # Assume last arg is URL, try to derive dir
+            local url="$last_arg"
+            local basename=$(basename "$url" .git)
+            if [[ -d "$basename/.git" ]]; then
+                target_dir="$basename"
+            fi
+        fi
+        
+        if [[ -n "$target_dir" ]]; then
+            echo "dh-secret-scanner: Initializing in $target_dir..."
+            (cd "$target_dir" && dh-secret-scanner init)
+        fi
+    fi
+    return $ret
+}
+
+gh() {
+    command gh "$@"
+    local ret=$?
+    if [[ $ret -eq 0 && "$1" == "repo" && "$2" == "clone" ]]; then
+        local last_arg="${@[-1]}"
+        local target_dir=""
+        
+        if [[ -d "$last_arg/.git" ]]; then
+            target_dir="$last_arg"
+        else
+            # Assume last arg is repo name or URL
+            local url="$last_arg"
+            local basename=$(basename "$url" .git)
+            if [[ -d "$basename/.git" ]]; then
+                target_dir="$basename"
+            fi
+        fi
+        
+        if [[ -n "$target_dir" ]]; then
+            echo "dh-secret-scanner: Initializing in $target_dir..."
+            (cd "$target_dir" && dh-secret-scanner init)
+        fi
+    fi
+    return $ret
+}
+export HOMEBREW_GITHUB_API_TOKEN=$(gh auth token)
+
+export NVM_DIR="$HOME/.nvm"
+  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+  [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
