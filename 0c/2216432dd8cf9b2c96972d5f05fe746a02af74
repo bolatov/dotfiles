@@ -1,0 +1,23 @@
+.zshrc
+  s_0d4fd4adede506::t_7407ae76cc3235 10,15-16
+  s_0d4fd4adede506::t_1d6a93ff6a1874 5
+  s_0d4fd4adede506::t_754b2cc3e0d497 17
+.starship.toml
+  s_0d4fd4adede506::t_2d03b9952ec791 1-18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0c2216432dd8cf9b2c96972d5f05fe746a02af74",
+  "prompts": {},
+  "sessions": {
+    "s_0d4fd4adede506": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fe793cf-51f1-4fda-b552-33fcbecc3fd7",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Almer Bolatov <almer.bolatov@deliveryhero.com>"
+    }
+  }
+}
