@@ -1,0 +1,18 @@
+format = """
+$directory$git_branch$git_status$kubernetes
+$character"""
+
+[git_branch]
+truncation_length = 30
+truncation_symbol = "…"
+
+[kubernetes]
+disabled = false
+format = '[⎈ $context]($style) '
+style = "cyan"
+
+[kubernetes.context_aliases]
+'arn:aws:eks:.*:.*:cluster/(.*)' = '$1'
+
+[character]
+vimcmd_symbol = "[❮](green)"
